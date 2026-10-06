@@ -17,19 +17,25 @@ namespace PhotoGallery.ViewModels
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(Likes))]
-        private int _likeCounter = 0;
+        private List<int> _likeCounterList;
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(Picture))]
+        [NotifyPropertyChangedFor(nameof(Likes))]
         private int _currentIndex = 0;
 
         public string Picture => $"img_{CurrentIndex}.png";
 
-        public string Likes => $"Liczba polubień: {LikeCounter}";
+        public string Likes => $"Liczba polubień: {LikeCounterList[CurrentIndex]}";
 
         public MainViewModel(PictureInfoService pictureInfoService)
         {
             _pictureInfoService = pictureInfoService;
+            LikeCounterList = new List<int>();
+            for (int i = 0; i < _pictureInfoService.Count; i++)
+            {
+                LikeCounterList.Add(0);
+            }
             AssignCurrentPicture(0);
         }
 
@@ -41,15 +47,17 @@ namespace PhotoGallery.ViewModels
         [RelayCommand]
         private void Like()
         {
-            LikeCounter++;
+            LikeCounterList[CurrentIndex]++;
+            OnPropertyChanged(nameof(Likes));
         }
 
         [RelayCommand]
         private void DeleteLike()
         {
-            if (LikeCounter > 0)
+            if (LikeCounterList[CurrentIndex] > 0)
             {
-                LikeCounter--;
+                LikeCounterList[CurrentIndex]--;
+                OnPropertyChanged(nameof(Likes));
             }
         }
 
@@ -62,10 +70,13 @@ namespace PhotoGallery.ViewModels
         [RelayCommand]
         private void PreviousPicture()
         {
-            CurrentIndex--;
-            if (CurrentIndex < 0)
+            if (CurrentIndex <= 0)
             {
                 CurrentIndex = _pictureInfoService.Count - 1;
+            }
+            else
+            {
+                CurrentIndex--;
             }
             AssignCurrentPicture(CurrentIndex);
         }
@@ -73,10 +84,13 @@ namespace PhotoGallery.ViewModels
         [RelayCommand]
         private void NextPicture()
         {
-            CurrentIndex++;
-            if (CurrentIndex > _pictureInfoService.Count - 1)
+            if (CurrentIndex >= _pictureInfoService.Count - 1)
             {
                 CurrentIndex = 0;
+            }
+            else
+            {
+                CurrentIndex++;
             }
             AssignCurrentPicture(CurrentIndex);
         }
