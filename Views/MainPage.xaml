@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PhotoGallery.MainPage"
+             xmlns:vm="clr-namespace:PhotoGallery.ViewModels"
+             x:DataType="vm:MainViewModel">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *, Auto" HorizontalOptions="Center">
+        <Label Grid.Row="0" Text="{Binding CurrentPicture.Title}" FontSize="Title" TextColor="{StaticResource Primary}" HorizontalOptions="Center" FontAttributes="Bold" />
+        <Image Grid.Row="1" Source="{Binding Picture}" />
+        <VerticalStackLayout Grid.Row="2">
+            <Label Text="{Binding Likes}" BackgroundColor="{StaticResource Tertiary}" TextColor="White" />
+            <Grid ColumnDefinitions="*, *, *">
+                <Button Text="Polub" Grid.Column="0" CornerRadius="0" Command="{Binding LikeCommand}" />
+                <Button Text="Usuń" Grid.Column="1" CornerRadius="0" Command="{Binding DeleteLikeCommand}" />
+                <Button Text="Lokalizacja" Grid.Column="2" CornerRadius="0" Command="{Binding LocalizationCommand}" />
+            </Grid>
+        </VerticalStackLayout>
+        <VerticalStackLayout Grid.Row="3" Spacing="5" Margin="5">
+            <Label Text="Opis" FontSize="Title" FontAttributes="Bold" />
+            <Label Text="{Binding CurrentPicture.Description}" />
+        </VerticalStackLayout>
+        <HorizontalStackLayout Grid.Row="4" HorizontalOptions="Center" Spacing="10">
+            <Button Text="Poprzednie" Command="{Binding PreviousPictureCommand}" />
+            <Button Text="Następne" Command="{Binding NextPictureCommand}" />
+        </HorizontalStackLayout>
+    </Grid>
+
+</ContentPage>
